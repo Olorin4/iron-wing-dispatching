@@ -3,8 +3,8 @@ title: "Where will you park if I-80 closes?"
 slug: "winter-truck-parking-i80-closure"
 date: "2026-12-03"
 description: "How to plan two truck parking options on Wyoming I-80, update the broker when snow threatens delivery, and reset the appointment once the road opens."
-image: "/assets/images/pexels-photoscom-93398_800.webp"
-imageAlt: "A tractor-trailer on a highway below snow-covered mountain peaks"
+image: "/assets/images/winter-truck-parking-i80.webp"
+imageAlt: "A tractor-trailer parked in a snowy Wyoming truck stop at dusk"
 ---
 
 A driver on a snowy road in Prudhoe Bay, Alaska, moves over to give a semi room to pass and nearly slips off the edge. Dashcam Guardian posted the 28-second clip on November 15. By December 2, it had drawn more than 15 million views. For a dispatcher, the chance to help comes hours earlier, while the truck is still at the dock. [Watch the clip](https://www.youtube.com/watch?v=c7Eydjez4UA) · [Dated view count](https://youthvid.com/video/he-was-just-trying-to-give-the-truck-more-room-c7Eydjez4UA/)
