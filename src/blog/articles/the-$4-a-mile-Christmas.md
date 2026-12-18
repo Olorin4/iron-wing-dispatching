@@ -17,12 +17,10 @@ That raises a bigger question than any single load: **is this a holiday spike, o
 
 Here is a straight look at how to read the market and how to use the moment without betting your business on it.
 
-<div class="article-layout-break"></div>
-
 What a $4 rate does and doesn't tell you
 A headline rate is one data point. Before you treat it as the market, ask four questions:
 
--   **What equipment?** Van, reefer, and flatbed rates move on different freight and different timing.
+-   **What equipment?** Van, reefer, and flatbed rates move on different freight and different timing.<div class="article-layout-break"></div>
 -   **Spot or contract?** A spot rate reflects what a truck is worth today. A contract rate reflects what shippers have committed to over time. A jump in one is not necessarily a jump in the other.
 -   **One lane or the national picture?** A few hot lanes can pay far above everything around them. One lane is not the whole market.
 -   **An average or an outlier?** A rate someone got once, on one day, is a different thing from what loads are paying across a week.
