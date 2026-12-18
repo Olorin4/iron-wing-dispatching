@@ -152,3 +152,18 @@ article blockquote {
 .blog article h2 a {
   color: #08347c;
 }
+
+@media (min-width: 769px) {
+  article[data-article-slug="the-4-a-mile-christmas"] .article-content-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 38%) minmax(0, 62%);
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  article[data-article-slug="the-4-a-mile-christmas"] .featured-image {
+    width: 100%;
+    max-height: none;
+    margin: 0.25rem 0 1rem;
+  }
+}

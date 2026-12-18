@@ -3,8 +3,8 @@ title: "The $4-a-Mile Christmas: Are Truckers Finally Taking Back the Market?"
 slug: "the-4-a-mile-christmas"
 date: "2026-12-18"
 description: "Four-dollar freight rates may signal holiday capacity pressure or a lasting shift in negotiating power. Learn how to compare every load on effective rate and operating profit."
-image: "/assets/images/caleb-ruiter-EmEQ6kK_5P0-unsplash_1200.webp"
-imageAlt: "A tractor-trailer driving toward the sunset"
+image: "/assets/images/carlos-del-cura-4ju-6qZHNPY-unsplash.webp"
+imageAlt: "An aerial view of trucks parked in a lot"
 ---
 
 Four dollars a mile. If that number is showing up on your load board the week before Christmas, it's hard to scroll past.
