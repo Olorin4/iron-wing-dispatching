@@ -17,6 +17,8 @@ That raises a bigger question than any single load: **is this a holiday spike, o
 
 Here is a straight look at how to read the market and how to use the moment without betting your business on it.
 
+<div class="article-layout-break"></div>
+
 What a $4 rate does and doesn't tell you
 A headline rate is one data point. Before you treat it as the market, ask four questions:
 

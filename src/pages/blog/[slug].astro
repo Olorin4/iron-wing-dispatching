@@ -62,14 +62,12 @@ const image = siteUrl + article.image;
                             {formatDate(article)}
                         </time>
                     </div>
-                    <div class="article-content-layout">
-                        <img
-                            class="featured-image"
-                            src={article.image}
-                            alt={article.imageAlt}
-                        />
-                        <div class="article-body"><Content /></div>
-                    </div>
+                    <img
+                        class="featured-image"
+                        src={article.image}
+                        alt={article.imageAlt}
+                    />
+                    <div class="article-body"><Content /></div>
                     <p><a href="/blog.html">Back to blog</a></p>
                 </article>
             </div>
