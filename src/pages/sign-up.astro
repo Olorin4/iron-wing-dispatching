@@ -15,8 +15,15 @@ import { TURNSTILE_SITEKEY } from "../turnstile.js";
         <section class="application-panel" aria-labelledby="application-title">
             <h1 id="application-title">Apply for dispatching</h1>
             <div id="offer-details" hidden>
-                <h2><span id="offer-name"></span> · 3% Dispatch Essentials</h2>
-                <p>New carriers can request this rate by <span id="offer-deadline"></span> at 11:59 p.m. Central. It applies to eligible loads we book through December 31, 2026, Central time. Loads booked starting January 1, 2027 are 5%.</p>
+                <h2 class="offer-title">
+                    <span class="offer-label"><span id="offer-name"></span> Offer</span>
+                    <span class="offer-heading">
+                        <span class="offer-rate">3%</span>
+                        <span>Dispatch Essentials</span>
+                    </span>
+                </h2>
+                <p>New carriers can request this rate by <strong><span id="offer-deadline"></span> at <span class="offer-time">11:59 p.m. Central</span></strong>.</p>
+                <p>It applies to eligible loads we book through December 31, 2026, Central time. Loads booked starting January 1, 2027 are 5%.</p>
             </div>
             <p id="offer-status" hidden></p>
             <p>A dispatcher will contact you about your truck and lanes. You can apply now and send documents later.</p>
