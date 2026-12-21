@@ -26,14 +26,6 @@ import { TURNSTILE_SITEKEY } from "../turnstile.js";
                 <p>It applies to eligible loads we book through December 31, 2026, Central time. Loads booked starting January 1, 2027 are 5%.</p>
             </div>
             <p id="offer-status" hidden></p>
-            <p>A dispatcher will contact you about your truck and lanes. You can apply now and send documents later.</p>
-            <p class="application-actions">
-                <a href="#popup-overlay" data-contact-trigger data-placement="application" id="application-question">Ask a dispatcher</a>
-                <a href="tel:+18178653016" class="application-phone" data-phone-placement="application">
-                    <img src="/assets/images/phone-call.svg" alt="" width="16" height="16" />
-                    (817) 865-3016
-                </a>
-            </p>
             <form id="sign-up-form">
                 <label for="plan">Service</label>
                 <select id="plan" name="plan">
@@ -67,6 +59,14 @@ import { TURNSTILE_SITEKEY } from "../turnstile.js";
                 <button type="submit" class="primary-cta">Send my application</button>
             </form>
             <p id="confirmation-message" role="status" aria-live="polite"></p>
+            <p>A dispatcher will contact you about your truck and lanes. You can apply now and send documents later.</p>
+            <p class="application-actions">
+                <a href="#popup-overlay" data-contact-trigger data-placement="application" id="application-question">Ask a dispatcher</a>
+                <a href="tel:+18178653016" class="application-phone" data-phone-placement="application">
+                    <img src="/assets/images/phone-call.svg" alt="" width="16" height="16" />
+                    (817) 865-3016
+                </a>
+            </p>
         </section>
         <QuestionPopup />
     </main>
