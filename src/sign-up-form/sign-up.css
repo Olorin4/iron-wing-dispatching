@@ -53,9 +53,6 @@
 #sign-up-form .cf-turnstile {
     margin-top: 1rem;
 }
-#contact-hint {
-    margin-bottom: 0;
-}
 .application-contact {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
