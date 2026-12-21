@@ -53,8 +53,7 @@ function showOffer(open, endsAt) {
     const offerStatus = document.querySelector("#offer-status");
     offerStatus.hidden = open;
     offerStatus.textContent = `${name} enrollment is closed. You can still apply at standard rates.`;
-    question.textContent = open ? "Ask about this offer" : "Ask a dispatcher";
-    question.dataset.offer = open ? requestedOffer : "";
+    question.hidden = open;
     essentials.textContent = open
         ? "Dispatch Essentials (3%)"
         : standardEssentials;
