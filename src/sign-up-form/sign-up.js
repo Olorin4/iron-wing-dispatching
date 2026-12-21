@@ -6,7 +6,14 @@ import {
 } from "../turnstile.js";
 
 const API = "https://api.iron-wing-dispatching.com";
-const OFFER = "black-friday-2026";
+const OFFERS = new Map([
+    ["black-friday-2026", "Black Friday"],
+    ["christmas-2026", "Christmas"],
+]);
+const displayEnrollmentEnd = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    dateStyle: "long",
+});
 const LEGACY_PLANS = new Map([
     ["essential plan (5%)", "ESSENTIAL"],
     ["essential", "ESSENTIAL"],
@@ -21,7 +28,8 @@ const button = form.querySelector("button[type=submit]");
 const question = document.querySelector("#application-question");
 const status = document.querySelector("#confirmation-message");
 const params = new URLSearchParams(location.search);
-const requestedOffer = params.get("offer") === OFFER ? OFFER : null;
+const offerParam = params.get("offer");
+const requestedOffer = OFFERS.has(offerParam) ? offerParam : null;
 const requestedPlan = params.get("plan") || "";
 const planKey = requestedOffer
     ? "ESSENTIAL"
@@ -29,35 +37,51 @@ const planKey = requestedOffer
       requestedPlan.toUpperCase();
 if ([...plan.options].some((option) => option.value === planKey))
     plan.value = planKey;
-let offer = null;
+const essentials = plan.querySelector('option[value="ESSENTIAL"]');
+const standardEssentials = essentials.textContent;
 let expiresTimer;
 
-function showOffer(open) {
-    offer = open ? OFFER : null;
+function showOffer(open, endsAt) {
+    const name = OFFERS.get(requestedOffer);
+    if (open) {
+        document.querySelector("#offer-name").textContent = name;
+        // The API cutoff is exclusive. Display the last calendar day to apply.
+        document.querySelector("#offer-deadline").textContent =
+            displayEnrollmentEnd.format(endsAt - 1);
+    }
     document.querySelector("#offer-details").hidden = !open;
     const offerStatus = document.querySelector("#offer-status");
     offerStatus.hidden = open;
-    offerStatus.textContent =
-        "Black Friday enrollment is closed. You can still apply at standard rates.";
+    offerStatus.textContent = `${name} enrollment is closed. You can still apply at standard rates.`;
     question.textContent = open ? "Ask about this offer" : "Ask a dispatcher";
-    question.dataset.offer = open ? OFFER : "";
+    question.dataset.offer = open ? requestedOffer : "";
+    essentials.textContent = open
+        ? "Dispatch Essentials (3%)"
+        : standardEssentials;
     if (open) plan.value = "ESSENTIAL";
     plan.disabled = open;
     button.textContent = open ? "Request my 3% rate" : "Send my application";
 }
 
 async function refreshOffer() {
+    clearTimeout(expiresTimer);
     try {
-        const response = await fetch(API + "/dispatch-offer", {
+        const query = new URLSearchParams({ offer: requestedOffer });
+        const response = await fetch(API + "/dispatch-offer?" + query, {
             cache: "no-store",
             signal: AbortSignal.timeout(5000),
         });
         if (!response.ok) throw new Error();
         const data = await response.json();
-        const remaining =
-            Date.parse(data.enrollmentEndsAt) - Date.parse(data.serverTime);
-        showOffer(data.open === true && remaining > 0);
-        if (offer) expiresTimer = setTimeout(() => showOffer(false), remaining);
+        const endsAt = Date.parse(data.enrollmentEndsAt);
+        const remaining = endsAt - Date.parse(data.serverTime);
+        const matchingOffer =
+            data.offer === requestedOffer ||
+            (data.offer === undefined &&
+                requestedOffer === "black-friday-2026");
+        const open = matchingOffer && data.open === true && remaining > 0;
+        showOffer(open, endsAt);
+        if (open) expiresTimer = setTimeout(() => showOffer(false), remaining);
     } catch {
         showOffer(false);
     } finally {
