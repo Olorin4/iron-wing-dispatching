@@ -27,6 +27,9 @@ import { TURNSTILE_SITEKEY } from "../turnstile.js";
             </div>
             <p id="offer-status" hidden></p>
             <form id="sign-up-form">
+                <label for="applicant-name">Your name</label>
+                <input id="applicant-name" name="name" autocomplete="name" maxlength="100" required />
+
                 <label for="plan">Service</label>
                 <select id="plan" name="plan">
                     <option value="DISCUSS">Discuss with dispatcher</option>
@@ -34,9 +37,6 @@ import { TURNSTILE_SITEKEY } from "../turnstile.js";
                     <option value="FULL_SERVICE">Dispatch + Back Office (10%)</option>
                     <option value="FLEET">Fleet pricing</option>
                 </select>
-
-                <label for="applicant-name">Your name</label>
-                <input id="applicant-name" name="name" autocomplete="name" maxlength="100" required />
 
                 <div class="application-contact">
                     <div>
